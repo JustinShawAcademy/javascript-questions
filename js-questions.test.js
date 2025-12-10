@@ -71,3 +71,39 @@ test('unique works correctly', () => {
     assert.deepStrictEqual(answers.unique([]), []);
 })
 
+// 8.
+test('repeatStrings works correctly', () => {
+  // 1. Standard case: repeat multiple times
+  assert.strictEqual(answers.repeatString('hey', 3), 'heyheyhey')
+
+  // 2. Single repeat: should return the string once
+  assert.strictEqual(answers.repeatString('world', 1), 'world');
+
+  // 3. Zero repeats: should return an empty string
+  assert.strictEqual(answers.repeatString('hithere', 0), '')
+  
+  // 4. Negative repeats: should return an empty string
+  assert.strictEqual(answers.repeatString('foo', -1), '')
+
+  // 5. Empty string input: should return an empty string
+  assert.strictEqual(answers.repeatString('', 10), '')
+})
+
+// 9.
+test('reverse works correctly', () => {
+  // 1. Standard case: reverse string
+  assert.strictEqual(answers.reverse('hello'), 'olleh')
+
+  // 2. Empty string: reverse nothing, return empty string
+  assert.strictEqual(answers.reverse(''), '') 
+
+  // 3. Sentence with spaces (checks that spaces are treated as characters)
+  assert.strictEqual(answers.reverse('hello world'), 'dlrow olleh');
+
+  // 4. Palindromes (should look the same)
+  assert.strictEqual(answers.reverse('racecar'), 'racecar');
+    
+  // 6. Single character edge case
+  assert.strictEqual(answers.reverse('a'), 'a');
+})
+

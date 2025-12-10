@@ -43,13 +43,20 @@ export function unique(arr) {
 }
 
 // 8. Write a function that simply repeats the string a given number of times: repeatString('hey', 3) // returns 'heyheyhey'. This function will take two arguments, string and num. If num is a negative number, return the string 'ERROR' instead.
-function repeatString(string, num) {
-
+export function repeatString(string, num) {
+    let res = '';
+    for (let i = 0; i < num; i++) {
+        res += string;
+    }
+    return res
 }
 
-// 9. Pretty simple, write a function called `reverseString` that returns its input, reversed!
-function reverse(string) {
-
+// 9. Pretty simple, write a function called `reverseString` that returns its input string, reversed!
+export function reverse(string) {
+    return string
+        .split('')
+        .reverse()
+        .join('')
 }
 
 // 10. Implement a function that takes an array and some other arguments then removes the other arguments from that array: ex: removeFromArray([1, 2, 3, 4], 3); should remove 3 and return [1,2,4]
